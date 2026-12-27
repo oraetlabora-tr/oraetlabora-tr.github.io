@@ -35,7 +35,7 @@ var K=`1|0|Hristiyanlığa Giriş||Thomas Michel|2024|126|#7d6312|hristiyanlga-g
 28|3|Mesih’e Benzemek||Thomas à Kempis||288|#4b2e1a|D1-CZXEqmcQG_g94nhtkYudO0kqiLkLHgC
 29|3|Ruhumun Öyküsü||Lisieuxlü Azize Tereza||796|#8a5a63|D18TfkFZA7AKOFc4JTOhqU-ozqw7L4ls3p`.split('\n').map(function(l){var p=l.split('|'),a=p[8],n=+p[0];return {b:+p[1],ad:p[2],s:p[3]||p[2],y:p[4],t:p[5],n:+p[6],r:p[7],dis:/^[DF]/.test(a),
 a:a[0]==='D'?'https://drive.google.com/file/d/'+a.slice(1)+'/view':a[0]==='F'?'https://online.fliphtml5.com/oraetlabora-turkce/'+a.slice(1)+'/':S+a+'.html',
-k:n===20||n===27||n===34?'':KOK+'kapak/'+(n===31?30:n)+'.webp'}});
+k:n===20||n===22||n===27||n===34?'':KOK+'kapak/'+(n===31?30:n)+'.webp'}});
 var B=['İlahiyat','Tarih & Felsefe','Biyografi','Mistik & Ruhsallık'];
 var golge=ev.attachShadow({mode:'open'}),stil=document.createElement('style');stil.textContent=CSS;
 var raf=document.createElement('div'),not=document.createElement('div'),acik=null,son=0,dokun=false,D=168;
