@@ -27,12 +27,12 @@ var K=`1|0|Hristiyanlığa Giriş||Thomas Michel|2024|126|#7d6312|hristiyanlga-g
 21|2|Hristiyan Türkler||Marc Madrigal|2015|38|#6e1423|hristiyan-turkler-marc-madrigal
 34|2|Büyük Şehit Aziz Georgios||||25|#7a4a1c|azizler-buyuk-sehit-aziz-georgios
 22|2|İtiraflar||Aziz Augustinus|2010|509|#2450a0|itiraflar-augustinus
-23|2|Türk Dostu Papa Roncalli||Rinaldo Marmara|2006|30|#8d7a68|D1XJ4gWNh0lUNCpTCtrJxmqw8PQLvckbR9
+23|2|Türk Dostu Papa Roncalli||Rinaldo Marmara|2006|30|#8d7a68|kitaplar-turk-dostu-papa-roncalli
 24|2|Roma Tatlı Yuva||Scott ve Kimberly Hahn|2025|108|#1d2d4a|roma-tatl-yuva-ceviri-nihad-nicolas
 25|2|Aziz Antuan’ın Hayatı||Giovanni Colasanti|1988|53|#5b3a22|aziz-antuann-hayat-giovanni-colasanti
 26|3|Ruhsal Egzersizler||Loyolalı Aziz Ignatius|2010|260|#7a1c1c|ruhsal-egzersizler-aziz-ignatus-loyola
-27|3|Bir Rus Gezgincinin Anıları||||96|#34506b|D1jOk7qvTUE3gy5ZHh0nckP3ncEWmSlFHd
-28|3|Mesih’e Benzemek||Thomas à Kempis||288|#4b2e1a|D1-CZXEqmcQG_g94nhtkYudO0kqiLkLHgC
+27|3|Bir Rus Gezgincinin Anıları||||96|#34506b|kitaplar-bir-rus-gezgincinin-anlar
+28|3|Mesih’e Benzemek||Thomas à Kempis||288|#4b2e1a|kitaplar-mesihe-benzemek-thomas-kempis
 29|3|Ruhumun Öyküsü||Lisieuxlü Azize Tereza||796|#8a5a63|D18TfkFZA7AKOFc4JTOhqU-ozqw7L4ls3p`.split('\n').map(function(l){var p=l.split('|'),a=p[8],n=+p[0];return {b:+p[1],ad:p[2],s:p[3]||p[2],y:p[4],t:p[5],n:+p[6],r:p[7],dis:/^[DF]/.test(a),
 a:a[0]==='D'?'https://drive.google.com/file/d/'+a.slice(1)+'/view':a[0]==='F'?'https://online.fliphtml5.com/oraetlabora-turkce/'+a.slice(1)+'/':S+a+'.html',
 k:n===20||n===22||n===27||n===34?'':KOK+'kapak/'+(n===31?30:n)+'.webp'}});
