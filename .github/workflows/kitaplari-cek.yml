@@ -1,0 +1,49 @@
+name: Kitaplari Drive'dan hazirlik dalina cek
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils ghostscript
+      - run: |
+          git checkout --orphan hazirlik && git rm -rfq . && mkdir -p ham
+          while read -r ad id; do
+            [ -z "$ad" ] && continue
+            curl -fsSL --retry 3 -o ham/$ad.pdf "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" || { echo "INMEDI $ad" >> bilgi.txt; continue; }
+            b=$(stat -c %s ham/$ad.pdf)
+            if [ $b -gt 60000000 ]; then
+              gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/ebook -dColorImageResolution=170 -dGrayImageResolution=170 -sOutputFile=k.pdf ham/$ad.pdf && mv k.pdf ham/$ad.pdf
+            fi
+            echo "$ad asil=$b simdi=$(stat -c %s ham/$ad.pdf) $(pdfinfo ham/$ad.pdf 2>&1 | grep -E 'Pages|Page size' | tr -s ' ' | tr '\n' ' ')" >> bilgi.txt
+          done <<'SON'
+          hristiyanliga-giris 1SNICvHEhblpSqAtrqMRFe-JUxL6VQX49
+          efkaristiya-ayini-kutlamak 1Jq1DTVzSt59ekaY3x9DlemTWo7CNn8xx
+          turkce-katolik-kilise-dualari 14EZtqVHOwM6HvaYdLf-PvLupSyjh2fkP
+          yetmis-kere-yedi-kez 1zCS5mYkkufvXWs8TxlGFVcdsGQFwU8Ty
+          iman-aciklamasi 1McgJKSNCJiGaJDtpnQGnWY6f0eR_Adeo
+          sorabilir-miyiz 1Hyuvj9Cemb6RNf59zYerx3B6St--ATLX
+          rabbin-duasi 1b7BqRC6FLQ2IFrdcCR9ha2wg83iHQMQR
+          bizdeki-umut 1PVWDeqT8_eftxFIpMgtHjia3sBM9cExo
+          kutsal-sirlar 1TPOGItXLUtG-8KedUDN9i0-S8Il2_UuK
+          tanrinin-istegini-bilmek 1TjhiSSinvSlwECNXW-FLSa_L2v4X2Zhe
+          yasam-ekmegi 1zDEsBKZF-GVumXmZ_Bhzp8hyU5kHWmJ2
+          aziz-pederlerin-sesi-3-olulerin-dirilisi 1UIHpEDrNa97xPU9VM5JNXpY2bTwgJwPv
+          mukaddes-ikonalar-uzerine-uc-risale 1HAh8PXLP4C0_2gNtecDIIQAHOwvQRMDu
+          katekumenlere-yonelik-talimatlar 17aboU5QkSYsSOatJKrwUnmTcvtHZQtvx
+          kilise-babalari 1ngeOKjZJS3DgjARRHlVhWIFPWPSLHO0K
+          hristiyan-turkler 1E6_UPONv935DMyBnWs6HBnXCumgUqOOA
+          turk-dostu-papa-roncalli 1XJ4gWNh0lUNCpTCtrJxmqw8PQLvckbR9
+          roma-tatli-yuva 1dg9mYIfKQikirxXp0kDZuWHS1v74WUv9
+          aziz-antuanin-hayati 1aH--qBBwI7-bI38JM7eg6nP5A7AkcSq3
+          ruhsal-egzersizler 16g8swqabtm_0CwQ5yqwxWfdy6EtTWWAa
+          bir-rus-gezgincinin-anilari 1jOk7qvTUE3gy5ZHh0nckP3ncEWmSlFHd
+          mesihe-benzemek 1-CZXEqmcQG_g94nhtkYudO0kqiLkLHgC
+          SON
+          cat bilgi.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ham bilgi.txt && git commit -qm "Hazirlik" && git push -f origin hazirlik
