@@ -1,0 +1,50 @@
+name: Kitaplari okuyucuya hazirla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pymupdf && sudo apt-get install -y -qq qpdf
+      - run: |
+          git fetch -q --depth 1 origin hazirlik && mkdir /tmp/h && git archive FETCH_HEAD | tar x -C /tmp/h
+          python3 .github/isle.py /tmp/h/ham /tmp/c
+          for f in /tmp/c/*.pdf; do qpdf --linearize "$f" "kitaplar/$(basename "$f")" || [ $? = 3 ]; done
+          python3 - <<'SON'
+          import json,os
+          p='kitaplar.json'; d=json.load(open(p,encoding='utf-8'))
+          d.update({
+          'hristiyanliga-giris':'Hristiyanlığa Giriş',
+          'efkaristiya-ayini-kutlamak':'Efkaristiya: Ayini Kutlamak',
+          'turkce-katolik-kilise-dualari':'Türkçe Katolik Kilise Duaları',
+          'yetmis-kere-yedi-kez':'Yetmiş Kere Yedi Kez',
+          'iman-aciklamasi':'İman Açıklaması',
+          'sorabilir-miyiz':'Sorabilir miyiz?',
+          'rabbin-duasi':'Rab’bin Duası',
+          'bizdeki-umut':'Bizdeki Umut',
+          'kutsal-sirlar':'Kutsal Sırlar',
+          'tanrinin-istegini-bilmek':'Tanrı’nın İsteğini Bilmek',
+          'yasam-ekmegi':'Yaşam Ekmeği',
+          'aziz-pederlerin-sesi-3-olulerin-dirilisi':'Aziz Pederlerin Sesi 3: Ölülerin Dirilişi',
+          'mukaddes-ikonalar-uzerine-uc-risale':'Mukaddes İkonalar Üzerine Üç Risâle',
+          'katekumenlere-yonelik-talimatlar':'Katekümenlere Yönelik Talimatlar',
+          'kilise-babalari':'Kilise Babaları',
+          'hristiyan-turkler':'Hristiyan Türkler',
+          'turk-dostu-papa-roncalli':'Türk Dostu Papa Roncalli',
+          'roma-tatli-yuva':'Roma Tatlı Yuva',
+          'aziz-antuanin-hayati':'Aziz Antuan’ın Hayatı',
+          'ruhsal-egzersizler':'Ruhsal Egzersizler',
+          'bir-rus-gezgincinin-anilari':'Bir Rus Gezgincinin Anıları',
+          'mesihe-benzemek':'Mesih’e Benzemek'})
+          for k in d: assert os.path.exists('kitaplar/'+k+'.pdf'),k
+          open(p,'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,indent=2)+chr(10)); print(len(d))
+          SON
+          ls -la kitaplar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kitaplar kitaplar.json
+          git diff --cached --quiet || (git commit -qm "22 kitap okuyucuya eklendi" && git pull -q --rebase && git push)
+          git push origin --delete hazirlik
