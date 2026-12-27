@@ -3,14 +3,14 @@ var CSS=":host{all:initial;display:block;margin:0;color:#29231a;font:400 18px/1.
 var ev=document.getElementById('oel-raf');if(!ev||ev.shadowRoot)return;
 var S='https://www.oraetlaboratr.org/p/',KOK='https://oraetlabora-tr.github.io/raf/';
 // no|bolum|ad|sirttaki ad|yazar|yil|sayfa|renk|adres (D: Drive, F: FlipHTML5)
-var K=`30|0|Katolik Kilisesi Din ve Ahlak İlkeleri (1. Kısım)|Din ve Ahlak İlkeleri 1|Çeviren: Dominik Pamir|2000|358|#7d1f2c|katolik-kilisesi-din-ve-ahlak-ilkeleri_1
-31|0|Katolik Kilisesi Din ve Ahlak İlkeleri (2. Kısım)|Din ve Ahlak İlkeleri 2|Çeviren: Dominik Pamir|2000|358|#7d1f2c|katolik-kilisesi-din-ve-ahlak-ilkeleri_1
+var K=`30|0|Katolik Kilisesi Din ve Ahlak İlkeleri (1. Kısım)|Din ve Ahlak İlkeleri 1. Kısım|Çeviren: Dominik Pamir|2000|358|#7d1f2c|katolik-kilisesi-din-ve-ahlak-ilkeleri_1
+31|0|Katolik Kilisesi Din ve Ahlak İlkeleri (2. Kısım)|Din ve Ahlak İlkeleri 2. Kısım|Çeviren: Dominik Pamir|2000|358|#7d1f2c|katolik-kilisesi-din-ve-ahlak-ilkeleri_1
 32|0|YOUCAT: Gençler İçin Katolik Kilisesi Din ve Ahlak İlkeleri|YOUCAT|Papa XVI. Benedikt’in önsözüyle|2020|311|#c9b98e|katolik-kilisesi-din-ve-ahlak-ilkeleri
 1|0|Hristiyanlığa Giriş||Thomas Michel|2024|126|#7d6312|hristiyanlga-giris-thomas-michel
 2|0|Didake: En Eski Hristiyan İbadet Kılavuzu|Didake|Marc Madrigal|2015|39|#6e1423|didake-en-eski-hristiyan-ibadet-klavuzu
 3|0|Efkaristiya: Ayini Kutlamak|Efkaristiya|Vigilio Covi|2006|50|#e6dcc3|efkaristiya-ayini-kutlamak_27
 4|0|Nasıralı İsa||Papa XVI. Benedikt (Joseph Ratzinger)|2010|335|#8a3a1c|nasral-isa-papa-xvi-benedikt_27
-5|0|Türkçe Katolik Kilise Duaları|Kilise Duaları|Derleyen: Petrus Antonius||130|#efe6d0|turkce-katolik-kilise-dualar
+5|0|Türkçe Katolik Kilise Duaları||Derleyen: Petrus Antonius||130|#efe6d0|turkce-katolik-kilise-dualar
 6|0|Yetmiş Kere Yedi Kez||Aziz Pavlus Katolik Kilisesi, Konya|2010|18|#2f6b4f|yetmis-kere-yedi-kez-affedin-ve
 7|0|İman Açıklaması||Papa VI. Paulus|2013|12|#34302b|iman-acklamas-papa-vi-paulus
 8|0|Sorabilir miyiz?||Xavier Jacob|2015|60|#24405a|sorabilir-miyiz-xaver-jacob
@@ -19,8 +19,8 @@ var K=`30|0|Katolik Kilisesi Din ve Ahlak İlkeleri (1. Kısım)|Din ve Ahlak İ
 11|0|Kutsal Sırlar||||38|#e9dcae|kitaplar-kutsal-srlar
 12|0|Tanrı’nın İsteğini Bilmek||Steve Clark|1985|46|#1f2430|kitaplar-tanrnn-istegini-bilmek
 13|0|Yaşam Ekmeği||David A. Rosage|1985|80|#c49a12|kitaplar-yasam-ekmegi-david-e-rosage
-33|0|Aziz Pederlerin Sesi 1: Dua|Dua|Münzevi Aziz Nilos|2008|18|#3c5a4a|Fazizpederlerinsesi1
-14|0|Aziz Pederlerin Sesi 3: Ölülerin Dirilişi|Ölülerin Dirilişi|Kudüslü Aziz Kirillos|2008|16|#4a2a4d|kitaplar-aziz-pederlerin-sesi-3
+33|0|Aziz Pederlerin Sesi 1: Dua|Aziz Pederlerin Sesi 1: Dua|Münzevi Aziz Nilos|2008|18|#3c5a4a|Fazizpederlerinsesi1
+14|0|Aziz Pederlerin Sesi 3: Ölülerin Dirilişi|Aziz Pederlerin Sesi 3|Kudüslü Aziz Kirillos|2008|16|#4a2a4d|kitaplar-aziz-pederlerin-sesi-3
 15|0|Mukaddes İkonalar Üzerine Üç Risâle|Mukaddes İkonalar|Aziz Şamlı Yuhanna||18|#8c4a1e|kitaplar-mukaddes-ikonalar-uzerine-uc
 16|0|Katekümenlere Yönelik Talimatlar||Aziz Altınağızlı Yuhanna||13|#27507a|kitaplar-katekumenlere-yonelik
 17|1|Bizans’tan Günümüze İstanbul Latin Cemaati ve Kilisesi|İstanbul Latin Cemaati|Rinaldo Marmara|2006|261|#8b4a55|bizans-imparatorlugundan-gunumuze
@@ -28,18 +28,18 @@ var K=`30|0|Katolik Kilisesi Din ve Ahlak İlkeleri (1. Kısım)|Din ve Ahlak İ
 19|1|Konsiller Tarihi: İznik’ten II. Vatikan’a|Konsiller Tarihi|Francis Dvornik|1990|118|#3f8f98|konsiller-tarihi-iznikten-ii-vatikana
 20|1|Batı Felsefesi Tarihi: Katolik Felsefesi|Batı Felsefesi Tarihi|Bertrand Russell||218|#2b3a2f|bat-felsefesi-tarihi-katolik-felsefesi
 21|2|Hristiyan Türkler||Marc Madrigal|2015|38|#6e1423|hristiyan-turkler-marc-madrigal
-34|2|Büyük Şehit Aziz Georgios|Aziz Georgios|||25|#7a4a1c|azizler-buyuk-sehit-aziz-georgios
+34|2|Büyük Şehit Aziz Georgios||||25|#7a4a1c|azizler-buyuk-sehit-aziz-georgios
 22|2|İtiraflar||Aziz Augustinus|2010|509|#2450a0|itiraflar-augustinus
 23|2|Türk Dostu Papa Roncalli||Rinaldo Marmara|2006|30|#8d7a68|D1XJ4gWNh0lUNCpTCtrJxmqw8PQLvckbR9
 24|2|Roma Tatlı Yuva||Scott ve Kimberly Hahn|2025|108|#1d2d4a|roma-tatl-yuva-ceviri-nihad-nicolas
 25|2|Aziz Antuan’ın Hayatı||Giovanni Colasanti|1988|53|#5b3a22|aziz-antuann-hayat-giovanni-colasanti
 26|3|Ruhsal Egzersizler||Loyolalı Aziz Ignatius|2010|260|#7a1c1c|ruhsal-egzersizler-aziz-ignatus-loyola
-27|3|Bir Rus Gezgincinin Anıları|Bir Rus Gezginci|||96|#34506b|D1jOk7qvTUE3gy5ZHh0nckP3ncEWmSlFHd
+27|3|Bir Rus Gezgincinin Anıları||||96|#34506b|D1jOk7qvTUE3gy5ZHh0nckP3ncEWmSlFHd
 28|3|Mesih’e Benzemek||Thomas à Kempis||288|#4b2e1a|D1-CZXEqmcQG_g94nhtkYudO0kqiLkLHgC
 29|3|Ruhumun Öyküsü||Lisieuxlü Azize Tereza||796|#8a5a63|D18TfkFZA7AKOFc4JTOhqU-ozqw7L4ls3p`.split('\n').map(function(l){var p=l.split('|'),a=p[8],n=+p[0];return {b:+p[1],ad:p[2],s:p[3]||p[2],y:p[4],t:p[5],n:+p[6],r:p[7],dis:/^[DF]/.test(a),
 a:a[0]==='D'?'https://drive.google.com/file/d/'+a.slice(1)+'/view':a[0]==='F'?'https://online.fliphtml5.com/oraetlabora-turkce/'+a.slice(1)+'/':S+a+'.html',
 k:n===20||n===27||n===34?'':KOK+'kapak/'+(n===31?30:n)+'.webp'}});
-var B=['İlahiyat','Tarih ve Felsefe','Biyografi','Mistik ve Ruhsallık'];
+var B=['İlahiyat','Tarih & Felsefe','Biyografi','Mistik & Ruhsallık'];
 var golge=ev.attachShadow({mode:'open'}),stil=document.createElement('style');stil.textContent=CSS;
 var raf=document.createElement('div'),not=document.createElement('div'),acik=null,son=0,dokun=false,D=168;
 raf.className='raf';golge.append(stil,raf);not.className='not';not.setAttribute('role','status');
