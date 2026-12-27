@@ -1,0 +1,39 @@
+name: Iki kitap ekle (Nasirali Isa, Konsiller Tarihi)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq qpdf ghostscript poppler-utils
+      - run: |
+          while read -r ad id; do
+            [ -z "$ad" ] && continue
+            curl -fsSL --retry 3 -o a.pdf "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            if [ $(stat -c %s a.pdf) -gt 60000000 ]; then
+              gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/ebook -dColorImageResolution=170 -dGrayImageResolution=170 -sOutputFile=k.pdf a.pdf && mv k.pdf a.pdf
+            fi
+            qpdf --linearize a.pdf "kitaplar/$ad.pdf" || [ $? = 3 ]
+            pdfinfo "kitaplar/$ad.pdf" | grep Pages; rm -f a.pdf
+          done <<'SON'
+          nasirali-isa 1ziz79cJ_anHSbZCeGPVZ0bjIp0Tuf6Xy
+          konsiller-tarihi 1CRajGkvJrslgcbMKuWx5as9i84Kd_ged
+          SON
+          python3 - <<'SON'
+          import json
+          p='kitaplar.json'; d=json.load(open(p,encoding='utf-8'))
+          d['nasirali-isa']='Nasıralı İsa'; d['konsiller-tarihi']='Konsiller Tarihi: İznik’ten II. Vatikan’a'
+          open(p,'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,indent=2)+chr(10))
+          SON
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kitaplar kitaplar.json
+          git diff --cached --quiet || (git commit -qm "Nasirali Isa ve Konsiller Tarihi eklendi" && git pull -q --rebase && git push)
+      - name: Yayini tazele
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
