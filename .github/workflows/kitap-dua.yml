@@ -1,0 +1,50 @@
+name: Aziz Pederlerin Sesi 1 - PDF hazirla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp img2pdf
+      - name: Taramayi tek sayfalara ayir
+        run: |
+          mkdir -p /tmp/s /tmp/p; cd /tmp/s
+          K=https://online.fliphtml5.com/oraetlabora-turkce/azizpederlerinsesi1/files/large
+          n=0
+          # goruntu bicim cilt-yeri (piksel); tek = ortadaki tek sayfa
+          while read -r g b x; do
+            curl -fsSL --retry 3 -o g.webp $K/$g.webp
+            dwebp -quiet g.webp -o g.png
+            [ "$(identify -format %wx%h g.png)" = 2200x1555 ] || { echo "BOYUT $g"; exit 1; }
+            convert g.png -fill white -draw 'rectangle 0,1528 2200,1555' g.png
+            if [ $b = tek ]; then
+              n=$((n+1)); convert g.png -crop 1100x1555+$((x-550))+0 +repage -quality 86 /tmp/p/$(printf %02d $n).jpg
+            else
+              n=$((n+1)); convert g.png -crop $((x-10))x1555+0+0 +repage -background white -gravity east -extent 1100x1555 -quality 86 /tmp/p/$(printf %02d $n).jpg
+              n=$((n+1)); convert g.png -crop $((2200-x-10))x1555+$((x+10))+0 +repage -background white -gravity west -extent 1100x1555 -quality 86 /tmp/p/$(printf %02d $n).jpg
+            fi
+          done <<'SON'
+          ed9d0defe2e399817b399bab5f3e6be1 tek 1110
+          c9ba72eee6c9303c7d1edee40b4728d3 cift 1094
+          e7a7f4ee7977d0d9bcff0fe2f9993988 cift 1122
+          6c1d39017f3268ed83f5b72a5e8c1fd5 cift 1100
+          839f9797f47c3e21d48acaff0c424aac cift 1100
+          05e4d127b08f3cd869cee59d4206a15d cift 1100
+          d48bb5768220548609fabfcebdaafdc8 cift 1100
+          d2e127462103379abb6d9d79d3108e98 cift 1115
+          9870373d95ab0105509969f564819ae4 tek 1144
+          SON
+          [ $n = 16 ]
+          img2pdf --pagesize 148mmx210mm --fit fill --title 'Aziz Pederlerin Sesi 1: Dua' --author 'Münzevi Aziz Nilos' -o $GITHUB_WORKSPACE/kitaplar/aziz-pederlerin-sesi-1-dua.pdf /tmp/p/*.jpg
+          cd $GITHUB_WORKSPACE
+          python3 -c "import json;p='kitaplar.json';d=json.load(open(p,encoding='utf-8'));d['aziz-pederlerin-sesi-1-dua']='Aziz Pederlerin Sesi 1: Dua';open(p,'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,indent=2)+chr(10))"
+          cat kitaplar.json; ls -la kitaplar
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kitaplar kitaplar.json
+          git diff --cached --quiet || (git commit -m "Aziz Pederlerin Sesi 1: Dua" && git pull --rebase && git push)
