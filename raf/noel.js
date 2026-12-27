@@ -70,7 +70,7 @@ function agac(){
      '<circle cx="32.500" cy="44" r="4.300" fill="none" stroke="#fff0b8" stroke-width=".9"/><path d="M25 46.500h15l-2 5.500H27z" fill="#8a5c34"/><path d="M27 52l-2 4M38 52l2 4" stroke="#8a5c34" stroke-width="1.600"/><path d="M24.500 46.500l3-2 2 1.500 3-1.500 3 1.500 2-1.500 3 2z" fill="#e6c368"/><path d="M28 46c1-2.500 8-3 9.500-.3z" fill="#fffaf0"/><circle cx="32.500" cy="43.600" r="2.100" fill="#f2d2b2"/></g>';
   return '<svg xmlns="'+N+'" viewBox="0 0 '+W+' 250" aria-hidden="true">'+TANIM+o+'</svg>'
 }
-var CSS='.noel-g{position:absolute;pointer-events:none;z-index:1;line-height:0}.noel-g svg,.noel-a svg{display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(40,25,8,.28))}'+
+var CSS='.noel-g{position:absolute;pointer-events:none;z-index:21;line-height:0}.noel-g svg,.noel-a svg{display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(40,25,8,.28))}'+
  '.noel-a{position:fixed;right:22px;bottom:14px;width:158px;z-index:90;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:4px}.noel-a svg{width:100%;height:auto}'+
  '.noel-a span{position:absolute;right:0;bottom:calc(100% + 8px);padding:9px 16px 10px;white-space:nowrap;background:#fffdf7;color:#6e1423;font:italic 400 19px/1.2 "EB Garamond",Georgia,serif;box-shadow:0 0 0 1px #b0924a,0 0 0 3px #fffdf7,0 0 0 4px #b0924a,0 10px 22px -8px rgba(40,25,8,.5);opacity:0;visibility:hidden;transform:translateY(5px);transition:opacity .25s,transform .25s,visibility .25s}'+
  '.noel-a:hover span,.noel-a:focus span{opacity:1;visibility:visible;transform:none}'+
