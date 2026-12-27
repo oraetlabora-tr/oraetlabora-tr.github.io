@@ -15,7 +15,7 @@ var K=`1|0|Hristiyanlığa Giriş||Thomas Michel|2024|126|#7d6312|hristiyanlga-g
 10|0|Bizdeki Umut||Pietro Rossano|1983|46|#6d6a66|kitaplr-bizdeki-umut
 11|0|Kutsal Sırlar||||38|#e9dcae|kitaplar-kutsal-srlar
 12|0|Tanrı’nın İsteğini Bilmek||Steve Clark|1985|46|#1f2430|kitaplar-tanrnn-istegini-bilmek
-13|0|Yaşam Ekmeği||David A. Rosage|1985|80|#c49a12|kitaplar-yasam-ekmegi-david-e-rosage
+13|0|Yaşam Ekmeği||David E. Rosage|1985|80|#c49a12|kitaplar-yasam-ekmegi-david-e-rosage
 33|0|Aziz Pederlerin Sesi 1: Dua|Aziz Pederlerin Sesi 1: Dua|Münzevi Aziz Nilos|2008|18|#3c5a4a|kitaplar-aziz-pederlerin-sesi-1-dua
 14|0|Aziz Pederlerin Sesi 3: Ölülerin Dirilişi|Aziz Pederlerin Sesi 3|Kudüslü Aziz Kirillos|2008|16|#4a2a4d|kitaplar-aziz-pederlerin-sesi-3
 15|0|Mukaddes İkonalar Üzerine Üç Risâle|Mukaddes İkonalar|Aziz Şamlı Yuhanna||18|#8c4a1e|kitaplar-mukaddes-ikonalar-uzerine-uc
