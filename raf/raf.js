@@ -3,10 +3,7 @@ var CSS=":host{all:initial;display:block;margin:0;color:#29231a;font:400 18px/1.
 var ev=document.getElementById('oel-raf');if(!ev||ev.shadowRoot)return;
 var S='https://www.oraetlaboratr.org/p/',KOK='https://oraetlabora-tr.github.io/raf/';
 // no|bolum|ad|sirttaki ad|yazar|yil|sayfa|renk|adres (D: Drive, F: FlipHTML5)
-var K=`30|0|Katolik Kilisesi Din ve Ahlak İlkeleri (1. Kısım)|Din ve Ahlak İlkeleri 1. Kısım|Çeviren: Dominik Pamir|2000|358|#7d1f2c|katolik-kilisesi-din-ve-ahlak-ilkeleri_1
-31|0|Katolik Kilisesi Din ve Ahlak İlkeleri (2. Kısım)|Din ve Ahlak İlkeleri 2. Kısım|Çeviren: Dominik Pamir|2000|358|#7d1f2c|katolik-kilisesi-din-ve-ahlak-ilkeleri_1
-32|0|YOUCAT: Gençler İçin Katolik Kilisesi Din ve Ahlak İlkeleri|YOUCAT|Papa XVI. Benedikt’in önsözüyle|2020|311|#c9b98e|katolik-kilisesi-din-ve-ahlak-ilkeleri
-1|0|Hristiyanlığa Giriş||Thomas Michel|2024|126|#7d6312|hristiyanlga-giris-thomas-michel
+var K=`1|0|Hristiyanlığa Giriş||Thomas Michel|2024|126|#7d6312|hristiyanlga-giris-thomas-michel
 2|0|Didake: En Eski Hristiyan İbadet Kılavuzu|Didake|Marc Madrigal|2015|39|#6e1423|didake-en-eski-hristiyan-ibadet-klavuzu
 3|0|Efkaristiya: Ayini Kutlamak|Efkaristiya|Vigilio Covi|2006|50|#e6dcc3|efkaristiya-ayini-kutlamak_27
 4|0|Nasıralı İsa||Papa XVI. Benedikt (Joseph Ratzinger)|2010|335|#8a3a1c|nasral-isa-papa-xvi-benedikt_27
