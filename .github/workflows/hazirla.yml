@@ -1,0 +1,36 @@
+name: Okuyucu parçalarını ve kitapları hazırla
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Açık kaynak parçaları al
+        run: |
+          set -euo pipefail
+          T=$(mktemp -d); H=$PWD; cd "$T"; npm init -y >/dev/null
+          npm i --ignore-scripts --no-audit --no-fund pdfjs-dist@5.4.624 page-flip@2.0.7 @fontsource/eb-garamond@5
+          N=$T/node_modules; O=$H/okuyucu; mkdir -p "$O/yazi" "$H/kitaplar"
+          cp $N/pdfjs-dist/legacy/build/pdf.min.mjs "$O/pdf.min.js"
+          cp $N/pdfjs-dist/legacy/build/pdf.worker.min.mjs "$O/pdf.worker.min.js"
+          cp $N/page-flip/dist/js/page-flip.browser.js "$O/"
+          cp -r $N/pdfjs-dist/wasm $N/pdfjs-dist/standard_fonts $N/pdfjs-dist/iccs "$O/"
+          for s in latin latin-ext; do for v in 400-normal 400-italic 500-normal; do cp $N/@fontsource/eb-garamond/files/eb-garamond-$s-$v.woff2 "$O/yazi/"; done; done
+          cp $N/pdfjs-dist/LICENSE "$O/LISANS-pdfjs.txt"
+          cp $N/@fontsource/eb-garamond/LICENSE "$O/LISANS-eb-garamond.txt"
+          echo "StPageFlip (Nodlik) - MIT License - https://github.com/Nodlik/StPageFlip" > "$O/LISANS-page-flip.txt"
+      - name: Didake'yi al
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o kitaplar/didake.pdf "https://drive.usercontent.google.com/download?id=1Mp0S82bTyfQQI1_f2Jt52PSBTqHBJv9G&export=download&confirm=t"
+          head -c 5 kitaplar/didake.pdf | grep -q '%PDF-'
+          ls -la kitaplar
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add okuyucu kitaplar
+          git diff --cached --quiet || git commit -m "Okuyucu parçaları ve Didake eklendi"
+          git push
