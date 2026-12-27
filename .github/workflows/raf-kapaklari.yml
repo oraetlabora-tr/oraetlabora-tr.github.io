@@ -1,0 +1,69 @@
+name: Raf kapaklarini hazirla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kapak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils imagemagick webp
+      - name: Her PDF'in ilk sayfasindan kapak cikar
+        run: |
+          mkdir -p raf/kapak /tmp/k
+          # no kimlik [bicim]  bicim: orta (varsayilan) | sigdir | kirp:x,y,w,h (yuzde)
+          while read -r no id bicim; do
+            [ -z "$no" ] && continue
+            curl -fsSL --retry 3 -o /tmp/k/$no.pdf "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" || { echo "INMEDI $no"; continue; }
+            pdftoppm -f 1 -l 1 -scale-to-x 900 -scale-to-y -1 -png -singlefile /tmp/k/$no.pdf /tmp/k/$no || { echo "ACILMADI $no"; continue; }
+            g=/tmp/k/$no.png
+            case "$bicim" in
+              kirp:*) IFS=, read -r x y w h <<< "${bicim#kirp:}"
+                W=$(identify -format %w $g); H=$(identify -format %h $g)
+                convert $g -crop "$((W*w/100))x$((H*h/100))+$((W*x/100))+$((H*y/100))" +repage -resize '320x480!' $g ;;
+              sigdir) convert $g -resize '320x480!' $g ;;
+              *) convert $g -resize '320x480^' -gravity center -extent 320x480 $g ;;
+            esac
+            cwebp -quiet -q 80 $g -o raf/kapak/$no.webp && echo "TAMAM $no"
+          done <<'SON'
+          1 1SNICvHEhblpSqAtrqMRFe-JUxL6VQX49
+          2 1Mp0S82bTyfQQI1_f2Jt52PSBTqHBJv9G
+          3 1Jq1DTVzSt59ekaY3x9DlemTWo7CNn8xx
+          4 1ziz79cJ_anHSbZCeGPVZ0bjIp0Tuf6Xy sigdir
+          5 14EZtqVHOwM6HvaYdLf-PvLupSyjh2fkP
+          6 1zCS5mYkkufvXWs8TxlGFVcdsGQFwU8Ty sigdir
+          7 1McgJKSNCJiGaJDtpnQGnWY6f0eR_Adeo kirp:13,0,74,100
+          8 1Hyuvj9Cemb6RNf59zYerx3B6St--ATLX
+          9 1b7BqRC6FLQ2IFrdcCR9ha2wg83iHQMQR kirp:29,0,42,100
+          10 1PVWDeqT8_eftxFIpMgtHjia3sBM9cExo
+          11 1TPOGItXLUtG-8KedUDN9i0-S8Il2_UuK
+          12 1TjhiSSinvSlwECNXW-FLSa_L2v4X2Zhe
+          13 1zDEsBKZF-GVumXmZ_Bhzp8hyU5kHWmJ2
+          14 1UIHpEDrNa97xPU9VM5JNXpY2bTwgJwPv
+          15 1HAh8PXLP4C0_2gNtecDIIQAHOwvQRMDu
+          16 17aboU5QkSYsSOatJKrwUnmTcvtHZQtvx
+          17 1IcIXhYjdB9I1ki3OtQmp4bCz3ODTTOCC sigdir
+          18 1ngeOKjZJS3DgjARRHlVhWIFPWPSLHO0K
+          19 1CRajGkvJrslgcbMKuWx5as9i84Kd_ged
+          21 1E6_UPONv935DMyBnWs6HBnXCumgUqOOA
+          22 1-QA09d-v7ERi2YT2nz26PSRQRvNjkF9a
+          23 1XJ4gWNh0lUNCpTCtrJxmqw8PQLvckbR9
+          24 1dg9mYIfKQikirxXp0kDZuWHS1v74WUv9 kirp:14,10,73,83
+          25 1aH--qBBwI7-bI38JM7eg6nP5A7AkcSq3
+          26 16g8swqabtm_0CwQ5yqwxWfdy6EtTWWAa
+          28 1-CZXEqmcQG_g94nhtkYudO0kqiLkLHgC
+          29 18TfkFZA7AKOFc4JTOhqU-ozqw7L4ls3p
+          30 1BwLuP9mU52TIZzeZYw5TI_U71o7MUxCA sigdir
+          32 1Jko79AxKw0BFNexBddcD5Wyzv5VgskqF
+          SON
+          # Aziz Pederlerin Sesi 1 Drive klasorunde yok, kendi rafindaki kapak gorseli kullanilir
+          curl -fsSL --retry 3 -o /tmp/k/33.jpg https://online.fliphtml5.com/oraetlabora-turkce/azizpederlerinsesi1/files/shot.jpg \
+            && convert /tmp/k/33.jpg -resize '320x480^' -gravity center -extent 320x480 /tmp/k/33.png && cwebp -quiet -q 80 /tmp/k/33.png -o raf/kapak/33.webp && echo "TAMAM 33"
+          ls -la raf/kapak
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raf/kapak
+          git diff --cached --quiet || (git commit -m "Raf kapaklari" && git pull --rebase && git push)
