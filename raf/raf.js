@@ -19,7 +19,7 @@ var K=`30|0|Katolik Kilisesi Din ve Ahlak İlkeleri (1. Kısım)|Din ve Ahlak İ
 11|0|Kutsal Sırlar||||38|#e9dcae|kitaplar-kutsal-srlar
 12|0|Tanrı’nın İsteğini Bilmek||Steve Clark|1985|46|#1f2430|kitaplar-tanrnn-istegini-bilmek
 13|0|Yaşam Ekmeği||David A. Rosage|1985|80|#c49a12|kitaplar-yasam-ekmegi-david-e-rosage
-33|0|Aziz Pederlerin Sesi 1: Dua|Aziz Pederlerin Sesi 1: Dua|Münzevi Aziz Nilos|2008|18|#3c5a4a|Fazizpederlerinsesi1
+33|0|Aziz Pederlerin Sesi 1: Dua|Aziz Pederlerin Sesi 1: Dua|Münzevi Aziz Nilos|2008|18|#3c5a4a|kitaplar-aziz-pederlerin-sesi-1-dua
 14|0|Aziz Pederlerin Sesi 3: Ölülerin Dirilişi|Aziz Pederlerin Sesi 3|Kudüslü Aziz Kirillos|2008|16|#4a2a4d|kitaplar-aziz-pederlerin-sesi-3
 15|0|Mukaddes İkonalar Üzerine Üç Risâle|Mukaddes İkonalar|Aziz Şamlı Yuhanna||18|#8c4a1e|kitaplar-mukaddes-ikonalar-uzerine-uc
 16|0|Katekümenlere Yönelik Talimatlar||Aziz Altınağızlı Yuhanna||13|#27507a|kitaplar-katekumenlere-yonelik
